@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu — Kasir Mini</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="top-navbar">
+    <div class="top-navbar-left">
+      <a class="back-btn" href="dashboard.html">
+        <i class="ti ti-arrow-left"></i> Dashboard
+      </a>
+      <span class="divider">|</span>
+      <span class="brand"><i class="ti ti-building-store"></i> TokoKu — Kasir</span>
+    </div>
+    <div class="top-navbar-right">
+      <span id="nav-user-info" style="font-size:13px;color:#555"></span>
+      <button class="nav-logout-btn" onclick="doLogout()">
+        <i class="ti ti-logout"></i> Keluar
+      </button>
+    </div>
+  </nav>
+
+  <div id="app">
+
+    <!-- Sidebar Kategori -->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="ti ti-building-store"></i> TokoKu</h2>
+        <p>Kasir Mini</p>
+      </div>
+      <div class="cat-list" id="cat-list"></div>
+    </div>
+
+    <!-- Area Produk -->
+    <div id="main">
+      <div class="main-header">
+        <div class="search-wrap">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Cari produk..." id="search-input">
+        </div>
+        <select id="sort-select">
+          <option value="name">A–Z</option>
+          <option value="price-asc">Harga ↑</option>
+          <option value="price-desc">Harga ↓</option>
+        </select>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+
+    <!-- Panel Keranjang -->
+    <div id="cart-panel">
+      <div class="cart-header">
+        <h3><i class="ti ti-shopping-cart"></i> Keranjang</h3>
+        <span class="badge" id="cart-badge">0</span>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="empty-cart">
+          <i class="ti ti-shopping-cart-off"></i>
+          <span>Keranjang kosong</span>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal-val">Rp 0</span>
+        </div>
+        <div class="disc-input-wrap">
+          <input type="number" placeholder="Diskon %" id="disc-input" min="0" max="100">
+          <button onclick="applyDisc()">Terapkan</button>
+        </div>
+        <div class="summary-row">
+          <span>Diskon</span>
+          <span id="disc-val" class="text-success">- Rp 0</span>
+        </div>
+        <div class="total-row">
+          <span>Total</span>
+          <span id="total-val">Rp 0</span>
+        </div>
+        <button class="checkout-btn" id="checkout-btn" onclick="openCheckout()" disabled>
+          <i class="ti ti-credit-card"></i> Bayar Sekarang
+        </button>
+        <button class="clear-btn" onclick="clearCart()">Kosongkan keranjang</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Guard login
+    const session = requireLogin();
+    if (session) {
+      document.getElementById("nav-user-info").innerHTML =
+        session.nama + " &nbsp;" + getRoleBadge(session.role);
+    }
+  </script>
+</body>
+</html>

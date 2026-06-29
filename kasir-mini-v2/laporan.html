@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu — Laporan Penjualan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="laporan.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <i class="ti ti-building-store"></i>
+      <span>TokoKu</span>
+    </div>
+    <div class="navbar-user">
+      <div class="user-info">
+        <span id="user-nama">-</span>
+        <span id="user-role-badge"></span>
+      </div>
+      <a href="dashboard.html" class="back-link"><i class="ti ti-arrow-left"></i> Dashboard</a>
+      <button class="logout-btn" onclick="doLogout()">
+        <i class="ti ti-logout"></i> Keluar
+      </button>
+    </div>
+  </nav>
+
+  <div class="dashboard-wrap">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h2><i class="ti ti-chart-bar"></i> Laporan Penjualan</h2>
+        <p>Rekap transaksi, pendapatan, dan produk terlaris</p>
+      </div>
+      <div class="header-actions">
+        <select id="filter-range" onchange="renderAll()">
+          <option value="hari">Hari Ini</option>
+          <option value="minggu">7 Hari Terakhir</option>
+          <option value="bulan">30 Hari Terakhir</option>
+          <option value="semua">Semua Waktu</option>
+        </select>
+        <button class="btn-danger-outline" onclick="konfirmasiHapus()">
+          <i class="ti ti-trash"></i> Hapus Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Ringkasan Statistik -->
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <!-- Grafik & Produk Terlaris -->
+    <div class="two-col">
+
+      <!-- Grafik Pendapatan Harian -->
+      <div class="card">
+        <h3 class="card-title"><i class="ti ti-trending-up"></i> Pendapatan per Hari</h3>
+        <div class="chart-wrap">
+          <canvas id="chart-pendapatan"></canvas>
+          <p class="chart-empty" id="chart-empty" style="display:none">Belum ada data transaksi.</p>
+        </div>
+      </div>
+
+      <!-- Produk Terlaris -->
+      <div class="card">
+        <h3 class="card-title"><i class="ti ti-award"></i> Produk Terlaris</h3>
+        <div id="top-products"></div>
+      </div>
+
+    </div>
+
+    <!-- Tabel Riwayat Transaksi -->
+    <div class="card" style="margin-top:16px">
+      <div class="card-header-row">
+        <h3 class="card-title"><i class="ti ti-receipt"></i> Riwayat Transaksi</h3>
+        <input type="text" id="search-trx" placeholder="Cari ID / kasir..." class="search-trx" oninput="renderTable()">
+      </div>
+      <div class="table-wrap">
+        <table id="trx-table">
+          <thead>
+            <tr>
+              <th>ID Transaksi</th>
+              <th>Waktu</th>
+              <th>Kasir</th>
+              <th>Item</th>
+              <th>Metode</th>
+              <th>Diskon</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="trx-body"></tbody>
+        </table>
+        <p class="table-empty" id="table-empty" style="display:none">
+          <i class="ti ti-inbox"></i> Belum ada transaksi.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal Detail Transaksi -->
+  <div class="modal-overlay" id="detail-modal" style="display:none" onclick="closeDetail(event)">
+    <div class="modal-box" id="detail-box"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="laporan.js"></script>
+  <script>
+    const session = requireRole(["admin", "owner"]);
+    if (session) {
+      document.getElementById("user-nama").textContent = session.nama;
+      document.getElementById("user-role-badge").innerHTML = getRoleBadge(session.role);
+      renderAll();
+    }
+  </script>
+</body>
+</html>

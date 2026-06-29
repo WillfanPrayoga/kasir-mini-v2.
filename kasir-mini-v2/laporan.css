@@ -1,0 +1,343 @@
+/* =============================================
+   TokoKu — Laporan
+   laporan.css
+   ============================================= */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a18;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  font-size: 13px;
+  color: #888;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-actions select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #444;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn-danger-outline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  background: transparent;
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-danger-outline:hover { background: #fee2e2; }
+
+/* ---------- Card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid #e0dfd8;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a18;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.card-header-row .card-title { margin-bottom: 0; }
+
+.search-trx {
+  padding: 7px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #333;
+  outline: none;
+  width: 200px;
+}
+.search-trx:focus { border-color: #3b82f6; }
+
+/* ---------- Two Column ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+/* ---------- Chart ---------- */
+.chart-wrap {
+  position: relative;
+  height: 220px;
+}
+
+.chart-empty {
+  text-align: center;
+  color: #bbb;
+  font-size: 13px;
+  margin-top: 80px;
+}
+
+/* ---------- Top Products ---------- */
+.top-product-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f4f4f2;
+}
+.top-product-item:last-child { border-bottom: none; }
+
+.tp-rank {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tp-rank.gold   { background: #fef3c7; color: #92400e; }
+.tp-rank.silver { background: #f1f5f9; color: #475569; }
+.tp-rank.bronze { background: #fef3c7; color: #b45309; }
+
+.tp-emoji { font-size: 20px; flex-shrink: 0; }
+
+.tp-info { flex: 1; min-width: 0; }
+.tp-name { font-size: 13px; font-weight: 600; color: #1a1a18; }
+.tp-sold { font-size: 11px; color: #aaa; }
+
+.tp-bar-wrap { width: 80px; }
+.tp-bar-bg {
+  height: 6px;
+  background: #f1f0eb;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.tp-bar-fill {
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 99px;
+  transition: width 0.4s;
+}
+
+.tp-total {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d4ed8;
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.no-top-product {
+  text-align: center;
+  color: #bbb;
+  font-size: 13px;
+  padding: 40px 0;
+}
+
+/* ---------- Tabel ---------- */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead tr {
+  border-bottom: 2px solid #f0f0ef;
+}
+
+th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 10px;
+  color: #444;
+  border-bottom: 1px solid #f4f4f2;
+  white-space: nowrap;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+
+.trx-id {
+  font-family: monospace;
+  font-size: 11px;
+  color: #888;
+}
+
+.metode-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.metode-badge.cash     { background: #dcfce7; color: #15803d; }
+.metode-badge.transfer { background: #dbeafe; color: #1e40af; }
+.metode-badge.qris     { background: #f3e8ff; color: #7e22ce; }
+
+.detail-btn {
+  padding: 4px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  color: #555;
+}
+.detail-btn:hover { background: #f1f0eb; }
+
+.table-empty {
+  text-align: center;
+  color: #bbb;
+  font-size: 13px;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.table-empty i { font-size: 32px; opacity: 0.4; }
+
+/* ---------- Modal Detail ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 380px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #e0dfd8;
+}
+
+.modal-box h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a18;
+  margin-bottom: 4px;
+}
+
+.modal-box .sub {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 16px;
+}
+
+.detail-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #f4f4f2;
+  font-size: 13px;
+}
+
+.detail-item-row:last-of-type { border-bottom: none; }
+
+.detail-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a18;
+  padding: 12px 0 0;
+  margin-top: 4px;
+  border-top: 2px solid #f0f0ef;
+}
+
+.modal-close-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f8f8f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #555;
+}
+.modal-close-btn:hover { background: #e5e7eb; }
+
+/* ---------- Navbar extras ---------- */
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+}
+.back-link:hover { text-decoration: underline; }

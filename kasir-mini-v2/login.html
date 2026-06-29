@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu — Login</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <div class="login-logo">
+        <i class="ti ti-building-store"></i>
+      </div>
+      <h1>TokoKu</h1>
+      <p class="login-sub">Masuk ke akun Anda untuk melanjutkan</p>
+
+      <div id="error-msg" class="error-msg" style="display:none">
+        <i class="ti ti-alert-circle"></i>
+        <span id="error-text">Username atau password salah.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <i class="ti ti-user"></i>
+          <input type="text" id="username" placeholder="Masukkan username" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <i class="ti ti-lock"></i>
+          <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password">
+          <button class="toggle-pw" onclick="togglePassword()" type="button" id="toggle-pw-btn">
+            <i class="ti ti-eye" id="pw-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <button class="login-btn" onclick="doLogin()" id="login-btn">
+        <i class="ti ti-login"></i> Masuk
+      </button>
+
+      <div class="hint-box">
+        <p class="hint-title"><i class="ti ti-info-circle"></i> Akun tersedia:</p>
+        <table class="hint-table">
+          <tr><th>Username</th><th>Password</th><th>Role</th></tr>
+          <tr><td>admin</td><td>admin123</td><td><span class="role-badge admin">Admin</span></td></tr>
+          <tr><td>owner</td><td>owner123</td><td><span class="role-badge owner">Owner</span></td></tr>
+          <tr><td>kasir1</td><td>kasir123</td><td><span class="role-badge kasir">Kasir</span></td></tr>
+          <tr><td>kasir2</td><td>kasir123</td><td><span class="role-badge kasir">Kasir</span></td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Redirect kalau sudah login
+    const session = JSON.parse(sessionStorage.getItem("tokoku_session") || "null");
+    if (session) window.location.href = "dashboard.html";
+
+    document.getElementById("password").addEventListener("keydown", e => {
+      if (e.key === "Enter") doLogin();
+    });
+    document.getElementById("username").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("password").focus();
+    });
+  </script>
+</body>
+</html>

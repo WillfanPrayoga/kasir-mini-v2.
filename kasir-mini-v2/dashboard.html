@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu — Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <i class="ti ti-building-store"></i>
+      <span>TokoKu</span>
+    </div>
+    <div class="navbar-user">
+      <div class="user-info">
+        <span id="user-nama">-</span>
+        <span id="user-role-badge"></span>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">
+        <i class="ti ti-logout"></i> Keluar
+      </button>
+    </div>
+  </nav>
+
+  <div class="dashboard-wrap">
+
+    <!-- Sambutan -->
+    <div class="welcome-box">
+      <div>
+        <h2 id="welcome-text">Selamat datang!</h2>
+        <p id="welcome-sub">Pilih menu di bawah untuk memulai.</p>
+      </div>
+      <div class="welcome-time" id="clock">--:--:--</div>
+    </div>
+
+    <!-- Statistik -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="ti ti-receipt"></i></div>
+        <div class="stat-info">
+          <p class="stat-label">Transaksi Hari Ini</p>
+          <p class="stat-value" id="stat-trx">0</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="ti ti-cash"></i></div>
+        <div class="stat-info">
+          <p class="stat-label">Pendapatan Hari Ini</p>
+          <p class="stat-value" id="stat-income">Rp 0</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="ti ti-packages"></i></div>
+        <div class="stat-info">
+          <p class="stat-label">Total Produk</p>
+          <p class="stat-value">18</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="ti ti-users"></i></div>
+        <div class="stat-info">
+          <p class="stat-label">Kasir Aktif</p>
+          <p class="stat-value">2</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Aksi -->
+    <h3 class="section-title">Menu Utama</h3>
+    <div class="menu-grid" id="menu-grid"></div>
+
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Guard login
+    const session = requireLogin();
+    if (session) {
+      // Isi info user
+      document.getElementById("user-nama").textContent = session.nama;
+      document.getElementById("user-role-badge").innerHTML = getRoleBadge(session.role);
+      document.getElementById("welcome-text").textContent = "Halo, " + session.nama + "! 👋";
+      document.getElementById("welcome-sub").textContent =
+        "Login sebagai " + session.role + " — " + new Date().toLocaleDateString("id-ID", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+
+      // Baca transaksi hari ini dari localStorage
+      const today = new Date().toDateString();
+      const semuaTrx = JSON.parse(localStorage.getItem("tokoku_transaksi") || "[]");
+      const trxHariIni = semuaTrx.filter(t => new Date(t.tanggal).toDateString() === today);
+      const totalIncome = trxHariIni.reduce((s, t) => s + t.total, 0);
+      document.getElementById("stat-trx").textContent = trxHariIni.length;
+      document.getElementById("stat-income").textContent = "Rp " + totalIncome.toLocaleString("id-ID");
+
+      // Menu berdasarkan role
+      const MENUS = {
+        semua: [
+          { icon: "ti-shopping-cart",   label: "Buka Kasir",      sub: "Mulai transaksi penjualan",  href: "index.html",     color: "blue"   },
+        ],
+        admin: [
+          { icon: "ti-chart-bar",       label: "Laporan",         sub: "Rekap transaksi & penjualan", href: "laporan.html",  color: "green"  },
+          { icon: "ti-users",           label: "Kelola User",     sub: "Tambah atau edit akun kasir", href: "#",              color: "purple" },
+          { icon: "ti-packages",        label: "Kelola Produk",   sub: "Edit harga & stok produk",   href: "#",              color: "amber"  },
+          { icon: "ti-settings",        label: "Pengaturan",      sub: "Konfigurasi toko",           href: "#",              color: "gray"   },
+        ],
+        owner: [
+          { icon: "ti-chart-bar",       label: "Laporan",         sub: "Rekap transaksi & penjualan", href: "laporan.html",  color: "green"  },
+          { icon: "ti-packages",        label: "Kelola Produk",   sub: "Edit harga & stok produk",   href: "#",              color: "amber"  },
+        ],
+      };
+
+      let menus = [...MENUS.semua];
+      if (session.role === "admin")  menus = [...menus, ...MENUS.admin];
+      if (session.role === "owner")  menus = [...menus, ...MENUS.owner];
+
+      const colorMap = {
+        blue:   { bg: "#eff6ff", icon: "#3b82f6", border: "#bfdbfe" },
+        green:  { bg: "#f0fdf4", icon: "#22c55e", border: "#bbf7d0" },
+        amber:  { bg: "#fffbeb", icon: "#f59e0b", border: "#fde68a" },
+        purple: { bg: "#faf5ff", icon: "#a855f7", border: "#e9d5ff" },
+        gray:   { bg: "#f8f8f6", icon: "#6b7280", border: "#e0dfd8" },
+      };
+
+      document.getElementById("menu-grid").innerHTML = menus.map(m => {
+        const c = colorMap[m.color] || colorMap.gray;
+        return `
+          <a class="menu-card" href="${m.href}" ${m.href === "#" ? 'onclick="alert(\'Fitur akan segera hadir!\')"' : ''}>
+            <div class="menu-icon" style="background:${c.bg};border-color:${c.border}">
+              <i class="ti ${m.icon}" style="color:${c.icon}"></i>
+            </div>
+            <div>
+              <p class="menu-label">${m.label}</p>
+              <p class="menu-sub">${m.sub}</p>
+            </div>
+          </a>`;
+      }).join("");
+    }
+
+    // Jam realtime
+    function updateClock() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("id-ID");
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
